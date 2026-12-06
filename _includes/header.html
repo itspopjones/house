@@ -1,0 +1,56 @@
+<div class="topbar">
+  <div class="wrap">
+    <span id="today"></span>
+    <span class="sp"></span>
+    <span id="sync" class="sync" data-ok="">Connessione…</span>
+    <button class="linkbtn" id="logout" type="button">Esci</button>
+  </div>
+</div>
+<header class="site-header" id="top">
+  <div class="wrap bar-top">
+    <button class="nav-toggle" id="burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="drawer"><span class="ham" aria-hidden="true"></span><span class="lbl">Menu</span></button>
+    <div class="brandrow">
+      <a class="logo" href="/">Jones House</a>
+      <p class="tag">Portale privato di Gabriel Jones</p>
+    </div>
+    <div class="bar-end">
+      <button class="btn go" id="timbra-btn" type="button" aria-haspopup="dialog" title="Timbra entrata o uscita"><span class="tb-dot" aria-hidden="true"></span>Timbra</button>
+    </div>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+  <div class="dh"><b>Jones House</b><button class="dr-close" id="mclose" type="button" aria-label="Chiudi il menu">&times;</button></div>
+  <nav class="nav" id="nav" aria-label="Principale">
+    {% for item in site.data.nav %}
+      {% if item.children %}
+        {% assign on = "" %}
+        {% for c in item.children %}{% if page.url == c.url %}{% assign on = "active" %}{% endif %}{% endfor %}
+        <div class="dd {{ on }}">
+          <button class="dd-btn" type="button" aria-haspopup="true">{{ item.title }}
+            <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <div class="dd-menu">
+            {% for c in item.children %}<a href="{{ c.url }}" class="{% if page.url == c.url %}on{% endif %}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.title }}</a>{% endfor %}
+          </div>
+        </div>
+      {% else %}
+        <a href="{{ item.url }}" class="{% if page.url == item.url %}active{% endif %}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endif %}
+    {% endfor %}
+    {%- comment -%} Menu «Funzioni»: una voce per ogni pagina dentro plugins/ (esclude con "menu: false" nell'intestazione della pagina). {%- endcomment -%}
+    {% assign funz = site.pages | where_exp: "p", "p.path contains 'plugins/'" | where_exp: "p", "p.menu != false" | sort: "title" %}
+    {% if funz.size > 0 %}
+      {% assign on = "" %}
+      {% for p in funz %}{% if page.url == p.url %}{% assign on = "active" %}{% endif %}{% endfor %}
+      <div class="dd {{ on }}">
+        <button class="dd-btn" type="button" aria-haspopup="true">Funzioni
+          <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <div class="dd-menu">
+          {% for p in funz %}<a href="{{ p.url }}" class="{% if page.url == p.url %}on{% endif %}">{{ p.menu_title | default: p.title }}</a>{% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </nav>
+</aside>

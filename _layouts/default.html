@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>{% if page.url != "/" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237a0b14'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23d9a441'/%3E%3Ctext x='16' y='19' font-family='Georgia,serif' font-weight='400' font-size='18' text-anchor='middle' fill='%23fffaf9'%3EJH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/portal.css">
+  {% for s in page.styles %}<link rel="stylesheet" href="/assets/css/{{ s }}.css">{% endfor %}
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <meta name="theme-color" content="#7a0b14">
+  {% include plugins-head.html %}
+</head>
+<body data-page="{{ page.url }}">
+  {% include header.html %}
+  {% unless page.nohero %}
+  <section class="hero{% if page.compact %} compact{% endif %}">
+    <div class="wrap">
+      {% if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
+      <h1 id="page-title">{{ page.title }}</h1>
+      {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+    </div>
+  </section>
+  {% endunless %}
+  <main class="wrap{% if page.wide %} wide{% endif %}">
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div><h4>Jones House</h4><p>Portale privato di Gabriel Jones. I dati sono salvati nel tuo spazio Netlify.</p></div>
+      <div><h4>Pagine</h4>{% for item in site.data.nav %}{% unless item.children %}<a href="{{ item.url }}">{{ item.title }}</a>{% endunless %}{% endfor %}</div>
+      {% for item in site.data.nav %}{% if item.children %}<div><h4>{{ item.title }}</h4>{% for c in item.children %}<a href="{{ c.url }}">{{ c.title }}</a>{% endfor %}</div>{% endif %}{% endfor %}
+      <p class="copy">&copy; {{ "now" | date: "%Y" }} Jones House</p>
+    </div>
+  </footer>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/timbra.js"></script>
+  {% for s in page.scripts %}<script src="/assets/js/{{ s }}.js"></script>{% endfor %}
+  {% if page.script %}<script src="/assets/js/{{ page.script }}.js"></script>{% endif %}
+  {% include plugins-foot.html %}
+</body>
+</html>
